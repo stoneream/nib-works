@@ -1,0 +1,5 @@
+# tbls の設定。compose の tbls サービスから使うので、接続先は mysql サービス
+dsn: mysql://nib_works:nib_works@mysql:3306/nib_works
+docPath: docs/db
+exclude:
+  - flyway_schema_history

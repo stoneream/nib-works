@@ -1,8 +1,37 @@
 # ツールチェーンのバージョンはここで一元管理する(`mise install` で揃う)
+# Flyway と tbls は Docker で動かす(バージョンは compose.yaml のイメージで管理)
 [tools]
 node = "26.15.0"
 pnpm = "12.28.0"
-# DBマイグレーション(JRE同梱の Command-line 版)
-flyway = "13.13.0"
-# テーブル定義書・ER図の生成
-tbls = "1.97.0"
+
+[env]
+# compose.yaml の tbls が、生成したファイルの所有者をホストのユーザーに合わせるために使う
+HOST_UID = "{{ exec(command='id -u') }}"
+HOST_GID = "{{ exec(command='id -g') }}"
+
+[tasks."db:up"]
+description = "ローカルの MySQL を起動する"
+run = "docker compose up -d --wait mysql"
+
+[tasks."db:down"]
+description = "ローカルのコンテナを停止して削除する(データは残る)"
+run = "docker compose down"
+
+[tasks."db:reset"]
+description = "ローカルのコンテナとデータを削除する"
+run = "docker compose down --volumes --remove-orphans"
+
+[tasks."db:info"]
+description = "マイグレーションの適用状況を表示する"
+run = "docker compose run --rm flyway info"
+
+[tasks."db:doc"]
+description = "テーブル定義書と ER 図を docs/db に生成する"
+run = "docker compose run --rm tbls doc --rm-dist"
+
+[tasks."db:migrate"]
+description = "マイグレーションを適用し、テーブル定義書を更新する"
+run = [
+  "docker compose run --rm flyway migrate",
+  { task = "db:doc" },
+]
