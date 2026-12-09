@@ -38,3 +38,7 @@ updates:
       timezone: Asia/Tokyo
     cooldown:
       default-days: 7
+    ignore:
+      # mysql の 26.x などは Innovation 版。LTS(9.7 系)に留めるため、メジャー更新は受けない
+      - dependency-name: mysql
+        update-types: ["version-update:semver-major"]
