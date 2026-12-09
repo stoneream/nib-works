@@ -7,7 +7,7 @@ exclude_path = ["node_modules", "docs/db"]
 exclude = ['^https?://(localhost|127\.0\.0\.1)']
 
 # 見出しへのリンク(#...)も確認する
-include_fragments = true
+include_fragments = "anchor-only"
 
 # 結果を .lycheecache に保存し、1 日以内に確認した URL は再確認しない
 cache = true
