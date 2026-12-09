@@ -1,0 +1,17 @@
+# lychee の設定(`mise run lint:links` から使う)
+
+# 対象外にするパス(正規表現)。tbls の生成物と依存パッケージは確認しない
+exclude_path = ["node_modules", "docs/db"]
+
+# ローカル環境の URL は確認しない
+exclude = ['^https?://(localhost|127\.0\.0\.1)']
+
+# 見出しへのリンク(#...)も確認する
+include_fragments = "anchor-only"
+
+# 結果を .lycheecache に保存し、1 日以内に確認した URL は再確認しない
+cache = true
+max_cache_age = "1d"
+
+# GitHub などのレート制限(429)はリンク切れとみなさない
+accept = ["200..=299", "429"]

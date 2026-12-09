@@ -155,3 +155,10 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# mise(個人用の上書き設定)
+mise.local.toml
+.mise.local.toml
+
+# lychee のキャッシュ
+.lycheecache

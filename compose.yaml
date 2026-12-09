@@ -1,0 +1,54 @@
+# ローカル開発用。認証情報はローカル専用の値なので、本番などでは使わないこと
+name: nib-works
+
+services:
+  mysql:
+    # LTS 版を使う(Innovation 版への更新は .github/dependabot.yml で除外している)
+    image: mysql:9.7.4@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: nib_works
+      MYSQL_USER: nib_works
+      MYSQL_PASSWORD: nib_works
+    ports:
+      - "127.0.0.1:43306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+      start_period: 10s
+
+  # マイグレーション(`mise run db:migrate` から使う)
+  flyway:
+    image: flyway/flyway:13.13.0-alpine@sha256:ebea270d71794bf0fd2bd4d0282dd12be324d0efc0a55a81c0f654180591c124
+    profiles: [tools]
+    environment:
+      FLYWAY_URL: jdbc:mysql://mysql:3306/nib_works?allowPublicKeyRetrieval=true&useSSL=false
+      FLYWAY_USER: nib_works
+      FLYWAY_PASSWORD: nib_works
+      FLYWAY_LOCATIONS: filesystem:/flyway/sql
+      FLYWAY_CONNECT_RETRIES: "60"
+    volumes:
+      - ./db/migrations:/flyway/sql:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # テーブル定義書と ER 図の生成(`mise run db:doc` から使う)
+  tbls:
+    image: ghcr.io/k1low/tbls:v1.97.0@sha256:4d602901a7f47821735d4cf75faf528ee300c40a4ed56dcd88c4cabf8403d1c3
+    profiles: [tools]
+    # 生成したファイルの所有者をホストのユーザーに合わせる
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /work
+    volumes:
+      - .:/work
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql-data:
