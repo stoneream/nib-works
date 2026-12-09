@@ -19,7 +19,7 @@ pnpm install
 | `pnpm check:fix` | Biome で自動修正する                   |
 | `pnpm format`    | フォーマットだけ適用する               |
 | `pnpm lint`      | リントだけ実行する                     |
-| `pnpm ci`        | CI と同じ確認(書き込みなし)            |
+| `pnpm check:ci`  | CI と同じ確認(書き込みなし)            |
 
 ## 依存関係の更新
 
