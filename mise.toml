@@ -3,6 +3,8 @@
 [tools]
 node = "26.15.0"
 pnpm = "12.28.0"
+# Markdown のリンク切れチェック
+lychee = "0.24.2"
 
 [env]
 # compose.yaml の tbls が、生成したファイルの所有者をホストのユーザーに合わせるために使う
@@ -35,3 +37,7 @@ run = [
   "docker compose run --rm flyway migrate",
   { task = "db:doc" },
 ]
+
+[tasks."lint:links"]
+description = "Markdown のリンク切れを確認する(設定は lychee.toml)"
+run = "lychee --no-progress ."

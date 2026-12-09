@@ -159,3 +159,6 @@ vite.config.ts.timestamp-*
 # mise(個人用の上書き設定)
 mise.local.toml
 .mise.local.toml
+
+# lychee のキャッシュ
+.lycheecache

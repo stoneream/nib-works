@@ -1,0 +1,33 @@
+name: Links
+
+# リンク切れは文書を変えていなくても起きるため、毎週も実行する
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 0 * * 1" # 毎週月曜 9:17(日本時間)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          install_args: lychee
+      - run: mise run --skip-tools lint:links
+        env:
+          # github.com へのリクエストのレート制限を緩めるため
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
