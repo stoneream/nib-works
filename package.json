@@ -1,0 +1,19 @@
+{
+	"name": "nib-works",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=26"
+	},
+	"scripts": {
+		"check": "biome check .",
+		"check:fix": "biome check --write .",
+		"format": "biome format --write .",
+		"lint": "biome lint .",
+		"check:ci": "biome ci ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.10"
+	}
+}
