@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm run check)",
+      "Bash(pnpm run check:fix)",
+      "Bash(pnpm run lint:text)",
+      "Bash(pnpm run lint:text:fix)",
+      "Bash(pnpm exec textlint *)",
+      "Bash(mise run lint:links)",
+      "Bash(lychee *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/md-lint-fix.sh\"",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/md-link-check.sh\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
