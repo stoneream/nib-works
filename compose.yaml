@@ -11,7 +11,7 @@ services:
       MYSQL_USER: nib_works
       MYSQL_PASSWORD: nib_works
     ports:
-      - "127.0.0.1:13306:3306"
+      - "127.0.0.1:43306:3306"
     volumes:
       - mysql-data:/var/lib/mysql
     healthcheck:
