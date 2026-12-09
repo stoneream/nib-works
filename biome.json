@@ -31,5 +31,11 @@
 				"organizeImports": "on"
 			}
 		}
+	},
+	"markdown": {
+		"parser": {
+			"frontmatter": true,
+			"cjkFriendlyEmphasis": true
+		}
 	}
 }
